@@ -5,13 +5,12 @@ import os # imports the os module
 
 # defining variables
 og_dir = os.getcwd() # set variable 'og_dir' to the value of the current working directory
-if os.path.isdir('osu! Restored Beatmaps') == False: #if ./osu!\ Restored\ Beatmaps/ doesn't exist:
-    os.mkdir('osu! Restored Beatmaps') # make ./osu!\ Restored\ Beatmaps/
-if os.path.isdir(os.environ['HOME']+'/.cache/beatmaprestore') == False: #if ~/.cache/beatmaprestore doesn't exist:
-    os.mkdir(os.environ['HOME']+'/.cache/beatmaprestore') # make ~/.cache/beatmaprestore
-    os.chdir(os.environ['HOME']+'/.cache/beatmaprestore') # go to ~/.cache/beatmaprestore 
-    os.system('touch saved-beatmaps.info') # create the file 'saved-beatmaps.info'
-    os.system('touch usr.info') # create the file 'usr.info'
+if os.path.isdir('Restored Beatmaps') == False: #if ./Restored\ Beatmaps/ doesn't exist:
+    os.mkdir('Restored Beatmaps') # make ./Restored\ Beatmaps/
+if os.path.isdir(os.environ['HOME']+'/.local/share/beatmaprestore') == False: #if ~/.local/share/beatmaprestore doesn't exist:
+    os.mkdir(os.environ['HOME']+'/.local/share/beatmaprestore') # make ~/.local/share/beatmaprestore
+os.chdir(os.environ['HOME']+'/.local/share/beatmaprestore') # go to ~/.cache/beatmaprestore 
+os.system('touch usr.info') # create the file 'usr.info'
 f1 = open('usr.info', 'r+') # open usr.info with r/w permissions
 data = f1.readlines() # set variable 'data' to the contents of usr.info
 userinfo = [] # initializes variable 'userinfo'
@@ -39,6 +38,7 @@ bm_added = [] # initializes list 'bm_added'
 bm_save = [] # initializes list 'bm_save'
 
 index = 0 # sets variable 'index' to 0 (zero)
+os.chdir(og_dir+'/Restored Beatmaps') # go to ./Restored\ Beatmaps/
 for items in score: # loop for the amount of user scores requested from the osu!api <----- Couldn't this be changed to 'for i in range(bm_lim)'? <----- I think so, but it works as it is
     bmstore = {'bm_id': str(score[index].beatmap_id), 'bm_title': score[index].beatmapset.title} # creates dict 'bm_store' to set the beatmap id and title to variables
     if not any(item for item in bm_added if item == bmstore['bm_title']): # if the current beatmaps title is not in bm_added (prevents useless repition):
@@ -48,6 +48,4 @@ for items in score: # loop for the amount of user scores requested from the osu!
         bm_added.append(bmstore['bm_title']) # adds the beatmap's title to the list 'bm_added'
         bm = {'id': bmstore['bm_id'], 'title': bmstore['bm_title']} # creates dict 'bm' (running out of names here) to define 'bm_id' and 'bm_title' as 'id' and 'title'
         bm_save.append(f'{bm}\n') # adds value of dict 'bm' to list 'bm_save'
-        index = index + 1 # increments index by 1 (one)
-f1 = open('saved-beatmaps.info', 'r+') # opens file 'saved-beatmaps.info' with r/w permissions
-    
+        index = index + 1 # increments index by 1 (one)    
