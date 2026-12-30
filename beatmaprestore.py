@@ -1,3 +1,21 @@
+'''
+This program intents to assist users in identifying and redownloading previously played osu! beatmaps.
+Copyright (C) 2026  Meek380
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+'''
+
 # Importing libraries
 # pyrefly: ignore[missing-import]
 import osu # imports the ossapi module
@@ -7,6 +25,7 @@ import os # imports the os module
 og_dir = os.getcwd() # set variable 'og_dir' to the value of the current working directory
 if os.path.isdir('Restored Beatmaps') == False: #if ./Restored\ Beatmaps/ doesn't exist:
     os.mkdir('Restored Beatmaps') # make ./Restored\ Beatmaps/
+    print('beatmaprestore-py Copyright (C) 2026 Meek380\nThis program comes with ABSOLUTELY NO WARRANTY\nThis is free software, and you are welcome to redistribute it\nunder certain conditions.\nSee https://www.gnu.org/licenses/gpl-3.0.html\nor read the license file for more details.')
 if os.path.isdir(os.environ['HOME']+'/.local/share/beatmaprestore') == False: #if ~/.local/share/beatmaprestore doesn't exist:
     os.mkdir(os.environ['HOME']+'/.local/share/beatmaprestore') # make ~/.local/share/beatmaprestore
 os.chdir(os.environ['HOME']+'/.local/share/beatmaprestore') # go to ~/.cache/beatmaprestore 
