@@ -15,11 +15,9 @@ f1 = open('usr.info', 'r+') # open usr.info with r/w permissions
 data = f1.readlines() # set variable 'data' to the contents of usr.info
 userinfo = [] # initializes variable 'userinfo'
 if data == []: # if variable 'data' is empty (and therefore so is usr.info):
-    uid_in = int(input('Enter osu! user id: ')) # ask the user to input their osu! user id, and set variable 'uid_in' to their input
-    cid_in = int(input('Enter osu! OAuth client id: ')) # ask the user to input their osu! OAuth client id, and set variable 'cid_in' to their input
-    csc_in = input('Enter osu! OAuth client secret: ') # ask the user to input their osu! OAuth client secret, and set variable 'csc_in' to their input
-    f1.writelines([f'{uid_in}\n',f'{cid_in}\n',f'{csc_in}\n'])  # writes the values of 'uid_in', 'cid_in', and 'csc_in', on sequential lines, to usr.info
-    usrdata = {'user_id': int(uid_in), 'client_id': int(cid_in), 'client_secret': csc_in} # creates dict 'usrdata' to set the previous variables to more universal names
+    uid_in = int(input('Enter your osu! user id: ')) # sets variable 'uid_in' to the integer equivalent of the user's input (which should be their osu! user id)
+    f1.writelines([f'{uid_in}\n',f'77204\n',f'ztBAOAFsdYUXX7g7ywAMEkbrJCNSjOefs53AxwiI\n'])  # writes the values of 'uid_in', 'cid_in', and 'csc_in', on sequential lines, to usr.info
+    usrdata = {'user_id': int(uid_in), 'client_id': 77204, 'client_secret': 'ztBAOAFsdYUXX7g7ywAMEkbrJCNSjOefs53AxwiI'} # creates dict 'usrdata' to set the previous variables to more universal names
 else: # if 'data' is NOT empty (and therefore usr.info already has contents in it):
     for line in data: # for the amount of lines in the file usr.info
         userinfo.append(line) # add the contents of each line in usr.info to list 'userinfo' (no way! really?)
@@ -48,4 +46,5 @@ for items in score: # loop for the amount of user scores requested from the osu!
         bm_added.append(bmstore['bm_title']) # adds the beatmap's title to the list 'bm_added'
         bm = {'id': bmstore['bm_id'], 'title': bmstore['bm_title']} # creates dict 'bm' (running out of names here) to define 'bm_id' and 'bm_title' as 'id' and 'title'
         bm_save.append(f'{bm}\n') # adds value of dict 'bm' to list 'bm_save'
-        index = index + 1 # increments index by 1 (one)    
+        index = index + 1 # increments index by 1 (one)
+os.system("rename.pl -f -a '.osz' ./*") #
